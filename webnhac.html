@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phạm Đăng Vỹ Khang - List nhạc hay nghe</title>
+    <style>
+        /* Toàn bộ giao diện */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px 0;
+        }
+        /* Khung chứa profile */
+        .profile-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 440px;
+            width: 90%;
+        }
+        /* Ảnh đại diện Avatar */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #00f2fe;
+            box-shadow: 0 0 20px #00f2fe;
+            margin-bottom: 20px;
+            transition: transform 0.5s;
+        }
+        .avatar:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+        /* Tên và tiểu sử */
+        h1 {
+            font-size: 24px;
+            margin: 10px 0;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p.bio {
+            font-size: 14px;
+            color: #cccccc;
+            margin-bottom: 25px;
+        }
+        /* KHU VỰC TRÌNH PHÁT NHẠC & PLAYLIST */
+        .music-player-box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid #4facfe;
+            text-align: left;
+        }
+        .music-player-box h3 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            color: #00f2fe;
+        }
+        #current-song-title {
+            font-size: 13px;
+            color: #ffffff;
+            margin-bottom: 12px;
+            font-style: italic;
+            display: block;
+        }
+        /* Khung hiển thị Video YouTube */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: #000;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        /* Danh sách 10 bài hát */
+        .playlist {
+            max-height: 180px;
+            overflow-y: auto;
+            padding-right: 5px;
+            margin-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 10px;
+        }
+        .playlist::-webkit-scrollbar {
+            width: 5px;
+        }
+        .playlist::-webkit-scrollbar-thumb {
+            background: #4facfe;
+            border-radius: 10px;
+        }
+        .song-item {
+            padding: 8px 10px;
+            margin-bottom: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+        }
+        .song-item:hover {
+            background: rgba(0, 242, 254, 0.2);
+            color: #00f2fe;
+        }
+        .song-item.active {
+            background: #00f2fe;
+            color: #000000;
+            font-weight: bold;
+        }
+        /* Danh sách nút bấm mạng xã hội */
+        .links-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .card-link {
+            display: block;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .card-link:hover {
+            background: rgba(0, 242, 254, 0.2);
+            border-color: #00f2fe;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <img class="avatar" src="https://via.placeholder.com/150" alt="Avatar">
+        <h1>Phạm Đăng Vỹ Khang</h1>
+        <p class="bio">List nhạc hay nghe🚀</p>
+        <div class="music-player-box">
+            <h3>🎵 Trình Phát Nhạc Video</h3>
+            <span id="current-song-title">Đang khởi tạo trình phát...</span>
+            <div class="video-container">
+                <div id="yt-player"></div>
+            </div>
+            <div class="playlist" id="playlist-box"></div>
+        </div>
+        <div class="links-group">
+            <a href="https://www.facebook.com/vywkhanq" target="_blank" class="card-link">🔵 Facebook</a>
+            <a href="https://www.instagram.com/vywkhanq/" target="_blank" class="card-link">📸 Instagram</a>
+        </div>
+    </div>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        const myPlaylist = [
+            {
+                "title": "Những Lời Hứa Bỏ Quên / Vũ.",
+                "id": "neunhungtiecnoi.mp4"
+            },
+            {
+                "title": "Dự báo thời tiết hôm nay mưa",
+                "id": "heMYSOZoT3c"
+            },
+            {
+                "title": "Không Thể Say",
+                "id": "MÃ_ID_BÀI_3"
+            },
+            {
+                "title": "Người Im Lặng Gặp Người Hay Nói",
+                "id": "MÃ_ID_BÀI_4"
+            },
+            {
+                "title": "Vùng An Toàn",
+                "id": "MÃ_ID_BÀI_5"
+            },
+            {
+                "title": "Một Nửa Sự Thật",
+                "id": "MÃ_ID_BÀI_6"
+            },
+            {
+                "title": "Nếu Những Tiếc Nuối / Vũ.",
+                "id": "e5Td3zrVdX4"
+            },
+            {
+                "title": "Bông Hoa Đẹp Nhất",
+                "id": "MÃ_ID_BÀI_8"
+            },
+            {
+                "title": "Sao Em Vô Tình",
+                "id": "MÃ_ID_BÀI_9"
+            },
+            {
+                "title": "GOODBYE ROCKY",
+                "id": "MÃ_ID_BÀI_10"
+            }
+        ];
+        let player;
+        let currentSongIndex = 0;
+        let isPlayerReady = false;
+        const songTitleDisplay = document.getElementById("current-song-title");
+        const playlistBox = document.getElementById("playlist-box");
+        // Gọi khi API tải xong
+        function onYouTubeIframeAPIReady() {
+            if (myPlaylist.length === 0) return;
+            player = new YT.Player('yt-player', {
+                videoId: myPlaylist[currentSongIndex].id,
+                playerVars: {
+                    'autoplay': 1,
+                    'controls': 1,
+                    'rel': 0,
+                    'modestbranding': 1
+                },
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange,
+                    'onError': onPlayerError
+                }
+            });
+        }
+        function onPlayerReady(event) {
+            isPlayerReady = true;
+            initPlaylist();
+            updatePlaylistUI(currentSongIndex);
+            // Trình duyệt thường chặn âm thanh tự động phát, cố gắng phát thử
+            event.target.playVideo();
+        }
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.ENDED) {
+                let nextIndex = currentSongIndex + 1;
+                if (nextIndex >= myPlaylist.length) {
+                    nextIndex = 0;
+                }
+                playSong(nextIndex);
+            }
+        }
+        function onPlayerError(event) {
+            console.log("Lỗi tải video hoặc ID bài viết sai:", event.data);
+            songTitleDisplay.innerText = "Lỗi: Không tải được video bài này!";
+        }
+        function initPlaylist() {
+            playlistBox.innerHTML = "";
+            myPlaylist.forEach((song, index) => {
+                const songItem = document.createElement("div");
+                songItem.classList.add("song-item");
+                if (index === currentSongIndex) songItem.classList.add("active");
+                songItem.innerHTML = `<span>${song.title}</span> <span>▶</span>`;
+                songItem.addEventListener("click", () => {
+                    playSong(index);
+                });
+                playlistBox.appendChild(songItem);
+            });
+        }
+        function playSong(index) {
+            if (!isPlayerReady || !player) return;
+            currentSongIndex = index;
+            player.loadVideoById(myPlaylist[index].id);
+            updatePlaylistUI(index);
+        }
+        function updatePlaylistUI(index) {
+            songTitleDisplay.innerText = "Đang phát: " + myPlaylist[index].title;
+            const items = document.querySelectorAll(".song-item");
+            items.forEach((item, idx) => {
+                if (idx === index) {
+                    item.classList.add("active");
+                } else {
+                    item.classList.remove("active");
+                }
+            });
+        }
+    </script>
+</body>
+</html>

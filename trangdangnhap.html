@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Đăng nhập</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#ffffff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .container{
+      width:360px;
+      background:#d9d9d9;
+      border:12px solid green;
+      padding:20px;
+    }
+
+    h1{
+      margin-bottom:25px;
+      font-size:40px;
+      font-weight:bold;
+      font-family: serif;
+    }
+
+    .input-box{
+      margin-bottom:25px;
+    }
+
+    .input-box input{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-bottom:3px solid red;
+      outline:none;
+      background:white;
+      font-size:16px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-size:16px;
+    }
+
+    .gender{
+      margin-bottom:10px;
+    }
+
+    .remember{
+      margin-bottom:25px;
+    }
+
+    .btn{
+      background:#0bb38a;
+      color:white;
+      border:3px solid #7ad7c0;
+      padding:12px 30px;
+      font-size:20px;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      opacity:0.9;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Đăng nhập</h1>
+
+    <div class="input-box">
+      <input type="text" placeholder="">
+      <label>Tên đăng nhập</label>
+    </div>
+
+    <div class="input-box">
+      <input type="password" placeholder="">
+      <label>Mật khẩu</label>
+    </div>
+
+    <div class="gender">
+      <input type="radio" name="gender" checked> Nam <br>
+      <input type="radio" name="gender"> Nữ
+    </div>
+
+    <div class="remember">
+      <input type="checkbox"> Lưu giá trị đăng nhập
+    </div>
+
+    <button class="btn">Đăng nhập</button>
+  </div>
+
+</body>
+</html>
